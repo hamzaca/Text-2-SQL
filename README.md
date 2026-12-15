@@ -15,7 +15,7 @@ Le projet est en phase de conception. **Il n'y a pas encore de code.**
 | Spécifications fonctionnelles et techniques | Agent, service LLM, traces et coûts |
 | | Interface, quota et cache |
 
-Pour commencer, lisez ce README, puis [ARCHITECTURE.md](ARCHITECTURE.md). Le premier travail à faire est l'étape 1 de la [feuille de route](#feuille-de-route).
+Pour commencer, lisez ce README, puis [ARCHITECTURE.md](docs/ARCHITECTURE.md). Le premier travail à faire est l'étape 1 de la [feuille de route](#feuille-de-route).
 
 ## Exemple
 
@@ -58,7 +58,7 @@ Si la question est déjà connue, le cache fournit le SQL. Sinon, l'agent choisi
 
 Vue complète, avec l'authentification, le quota, le service LLM et les traces :
 
-![Architecture de Text-2-SQL : le SQL du cache et celui de l'agent passent par le même contrôle avant la base](architecture_text2sql.png)
+![Architecture de Text-2-SQL : le SQL du cache et celui de l'agent passent par le même contrôle avant la base](docs/images/architecture_text2sql.png)
 
 ## Règles à ne jamais casser
 
@@ -82,7 +82,7 @@ Une case est cochée seulement si un fichier du dépôt le prouve.
 - [ ] **Étape 5** : interface, demande de précision, quota
 - [ ] **Étape 6** : cache SQL, petit puis grand modèle
 
-Si l'agent ne fait pas mieux que la version sans agent à l'étape 4, on garde la version simple. Les critères de fin de chaque étape sont dans [ARCHITECTURE.md](ARCHITECTURE.md#ordre-de-construction).
+Si l'agent ne fait pas mieux que la version sans agent à l'étape 4, on garde la version simple. Les critères de fin de chaque étape sont dans [ARCHITECTURE.md](docs/ARCHITECTURE.md#ordre-de-construction).
 
 ## Décisions en attente
 
@@ -95,7 +95,7 @@ Si l'agent ne fait pas mieux que la version sans agent à l'étape 4, on garde l
 
 ## Documentation
 
-- [ARCHITECTURE.md](ARCHITECTURE.md) : document de référence, avec les composants, les limites et l'ordre de construction.
-- [SPECIFICATIONS_FONCTIONNELLES.md](SPECIFICATIONS_FONCTIONNELLES.md) : ce que l'outil fait pour l'utilisateur.
-- [SPECIFICATIONS_TECHNIQUES.md](SPECIFICATIONS_TECHNIQUES.md) : technologies (front Angular), API, langues et tests.
-- [architecture.html](architecture.html) : version visuelle, à ouvrir dans un navigateur.
+- [ARCHITECTURE.md](docs/ARCHITECTURE.md) : document de référence, avec les composants, les limites et l'ordre de construction.
+- [SPECIFICATIONS_FONCTIONNELLES.md](docs/SPECIFICATIONS_FONCTIONNELLES.md) : ce que l'outil fait pour l'utilisateur.
+- [SPECIFICATIONS_TECHNIQUES.md](docs/SPECIFICATIONS_TECHNIQUES.md) : technologies (Angular, Python, FastAPI), API, langues et tests.
+- [architecture.html](docs/architecture.html) : version visuelle, à ouvrir dans un navigateur.

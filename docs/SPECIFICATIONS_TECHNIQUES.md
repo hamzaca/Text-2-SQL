@@ -9,8 +9,8 @@ Statuts : **Décidé**, **Proposé** (à valider), **À définir**. Aucun code n
 | Partie | Choix | Statut | Raison |
 |---|---|---|---|
 | Front | Angular | Décidé | Choix du projet |
-| Back | Python | Proposé | Bibliothèques solides pour le LLM, le SQL et l'évaluation |
-| API | FastAPI | Proposé | Le front Angular a besoin d'une API HTTP |
+| Back | Python | Décidé | Bibliothèques solides pour le LLM, le SQL et l'évaluation |
+| API | FastAPI | Décidé | Le front Angular a besoin d'une API HTTP |
 | Contrôle SQL | sqlglot | Proposé | Vrai parseur SQL, compatible avec plusieurs dialectes |
 | Tests du back | pytest | Proposé | Standard en Python |
 | Traduction de l'interface | `@angular/localize` | Proposé | Outil officiel d'Angular, suffisant pour deux langues |
@@ -143,9 +143,10 @@ Pour savoir si un résultat est partiel, le back demande une ligne de plus que l
 
 ## Organisation du dépôt
 
-Proposée, à créer avec le code :
+Le dossier `docs/` existe. Les trois autres sont proposés et seront créés avec le code :
 
 ```text
+docs/         documentation, avec les images dans docs/images/
 backend/      API, agent, contrôle SQL, service LLM et tests
 frontend/     application Angular
 evaluation/   questions de référence en français et en anglais
@@ -164,7 +165,7 @@ evaluation/   questions de référence en français et en anglais
 
 ## À trancher
 
-- **Choix proposés** : valider Python, FastAPI, sqlglot et pytest, ou suivre la pile imposée par l'entreprise.
+- **Choix proposés** : valider sqlglot, pytest et `@angular/localize`.
 - **Précisions et cache** : proposition de ne pas utiliser le cache quand la question contient des précisions.
 - **Attente** : réponse en une fois pour commencer. Affichage progressif seulement si les mesures le justifient.
 
