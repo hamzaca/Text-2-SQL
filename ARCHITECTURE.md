@@ -62,7 +62,7 @@ Orange : peut refuser la demande. Vert : cache. Violet : appel LLM payant.
 3. Le contrôle SQL accepte ou refuse la requête. **Aucun chemin ne le contourne, cache compris.**
 4. La base exécute la requête avec les droits de l'utilisateur.
 5. L'agent vérifie le résultat et corrige si besoin, 3 fois au maximum.
-6. L'utilisateur reçoit la réponse, le SQL et les hypothèses. Un SQL validé est ajouté au cache.
+6. L'utilisateur reçoit la réponse, le SQL et les hypothèses. Un SQL validé est ajouté au cache avec ses hypothèses.
 
 Si une limite est atteinte, l'agent répond qu'il n'a pas réussi. Il n'invente jamais de résultat.
 
@@ -81,7 +81,7 @@ Si une limite est atteinte, l'agent répond qu'il n'a pas réussi. Il n'invente 
 
 | Cache | Contenu | Clé | Invalidation |
 |---|---|---|---|
-| SQL | Requête validée, pas son résultat | Question normalisée + rôle + version du schéma | Changement de schéma ou de définition |
+| SQL | Requête validée et hypothèses, pas le résultat | Question normalisée + langue de l'interface + rôle + version du schéma | Changement de schéma ou de définition |
 | Catalogue | Schéma et définitions métier | Version du schéma | Changement de schéma ou de définition |
 | Prompt | Début fixe du prompt, si le fournisseur le permet | Géré par le fournisseur | Géré par le fournisseur |
 

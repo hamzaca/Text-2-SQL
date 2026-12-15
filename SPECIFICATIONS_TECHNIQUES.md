@@ -52,7 +52,7 @@ Contrat proposé. Une seule route suffit pour commencer : `POST /api/questions`.
 }
 ```
 
-- `langue_interface` vaut `fr` ou `en`. Elle sert seulement si la langue de la question n'est pas claire.
+- `langue_interface` vaut `fr` ou `en`. Elle fait partie de la clé du cache et sert de langue de réponse si celle de la question n'est pas claire.
 - `precisions` contient les échanges précédents, sous la forme `{"question": "...", "reponse": "..."}`. Le serveur ne garde donc pas de conversation en mémoire.
 - L'utilisateur et le rôle viennent du jeton, jamais du corps de la requête.
 - La longueur de la question et le nombre de précisions sont plafonnés. Valeurs : À définir.
@@ -110,6 +110,15 @@ Avant le SSO, la page de test utilise des identités de test avec de vrais rôle
 | Nombres et dates | Le tableau reçoit des valeurs brutes. Le front les met en forme selon la langue de l'interface. |
 | Évaluation | Chaque question existe dans les deux langues avec le même SQL de référence. Le score est mesuré par langue. |
 
+## Cache SQL
+
+**Décidé** :
+- Le cache enregistre le SQL validé et ses hypothèses, jamais le résultat. La réponse affiche donc toujours ses hypothèses, sans nouvel appel au LLM pour les retrouver.
+- La clé contient la question normalisée, la langue de l'interface, le rôle et la version du schéma.
+- La clé utilise la langue de l'interface, car celle de la question n'est détectée que par l'agent, après la lecture du cache. Sans elle, une question identique dans les deux langues, comme « Top 10 clients 2025 », pourrait afficher des hypothèses dans la mauvaise langue.
+
+Les règles d'invalidation sont dans [Cache](ARCHITECTURE.md#cache).
+
 ## Sécurité
 
 - **Contrôle SQL** : une seule instruction en lecture, tables et fonctions autorisées, `LIMIT` imposé. Le SQL du cache y passe aussi.
@@ -156,7 +165,6 @@ evaluation/   questions de référence en français et en anglais
 ## À trancher
 
 - **Choix proposés** : valider Python, FastAPI, sqlglot et pytest, ou suivre la pile imposée par l'entreprise.
-- **Hypothèses et cache** : ARCHITECTURE.md ne met que le SQL en cache, mais la réponse doit aussi afficher les hypothèses. Proposition : les enregistrer avec le SQL et ajouter la langue à la clé.
 - **Précisions et cache** : proposition de ne pas utiliser le cache quand la question contient des précisions.
 - **Attente** : réponse en une fois pour commencer. Affichage progressif seulement si les mesures le justifient.
 
