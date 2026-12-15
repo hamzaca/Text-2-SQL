@@ -1,6 +1,6 @@
 # Text-2-SQL
 
-Text-2-SQL traduit une question posée en français en requête SQL, l'exécute en lecture seule et renvoie la réponse avec le SQL et les hypothèses retenues.
+Text-2-SQL traduit une question posée en français ou en anglais en requête SQL, l'exécute en lecture seule et renvoie la réponse avec le SQL et les hypothèses retenues.
 
 C'est un projet de stage.
 
@@ -12,7 +12,7 @@ Le projet est en phase de conception. **Il n'y a pas encore de code.**
 |---|---|
 | Document d'architecture | Jeu de test et version sans agent |
 | Schéma visuel (HTML et image) | Contrôle SQL, authentification et droits |
-| | Agent, service LLM, traces et coûts |
+| Spécifications fonctionnelles et techniques | Agent, service LLM, traces et coûts |
 | | Interface, quota et cache |
 
 Pour commencer, lisez ce README, puis [ARCHITECTURE.md](ARCHITECTURE.md). Le premier travail à faire est l'étape 1 de la [feuille de route](#feuille-de-route).
@@ -96,4 +96,6 @@ Si l'agent ne fait pas mieux que la version sans agent à l'étape 4, on garde l
 ## Documentation
 
 - [ARCHITECTURE.md](ARCHITECTURE.md) : document de référence, avec les composants, les limites et l'ordre de construction.
+- [SPECIFICATIONS_FONCTIONNELLES.md](SPECIFICATIONS_FONCTIONNELLES.md) : ce que l'outil fait pour l'utilisateur.
+- [SPECIFICATIONS_TECHNIQUES.md](SPECIFICATIONS_TECHNIQUES.md) : technologies (front Angular), API, langues et tests.
 - [architecture.html](architecture.html) : version visuelle, à ouvrir dans un navigateur.

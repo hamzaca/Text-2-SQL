@@ -1,6 +1,6 @@
 # Text-2-SQL : architecture
 
-Un utilisateur pose une question en français. Un agent la traduit en SQL, l'exécute en lecture seule et renvoie la réponse avec le SQL et les hypothèses retenues.
+Un utilisateur pose une question en français ou en anglais. Un agent la traduit en SQL, l'exécute en lecture seule et renvoie la réponse avec le SQL et les hypothèses retenues.
 
 Version visuelle : [tableau blanc](https://claude.ai/artifact/9D9MGBtdVZcyQAfsxrX1Yh) (privé tant qu'il n'est pas partagé).
 
